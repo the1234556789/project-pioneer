@@ -6,6 +6,17 @@
   <a href="README.en.md">English</a> | 简体中文
 </p>
 
+## Star History
+
+<a href="https://www.star-history.com/?repos=the1234556789%2Fproject-pioneer&type=date&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=the1234556789/project-pioneer&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=the1234556789/project-pioneer&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=the1234556789/project-pioneer&type=date&legend=top-left" />
+ </picture>
+</a>
+
+
 ## 📌 项目简介
 
 Project Pioneer 是一款复刻 YouTube 电脑端布局的网页视频平台，采用经典左右双栏设计，内置视频播放器、评论模块，支持多语言拓展。
