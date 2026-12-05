@@ -6,6 +6,17 @@
   English | <a href="README.md">简体中文</a>
 </p>
 
+
+## Star History
+
+<a href="https://www.star-history.com/?repos=the1234556789%2Fproject-pioneer&type=date&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=the1234556789/project-pioneer&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=the1234556789/project-pioneer&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=the1234556789/project-pioneer&type=date&legend=top-left" />
+ </picture>
+</a>
+
 ## 📌 Project Introduction
 Project Pioneer is a web‑based video platform replicating the desktop‑side layout of YouTube. It adopts a classic two‑column layout, with a built‑in video player and comment module, and supports multi‑language extension.
 
