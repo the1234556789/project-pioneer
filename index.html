@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Project Pioneer - 视频首页</title>
+<meta name="description" content="Project Pioneer 是会泽工作室制作的视频首页，在这里可以浏览和观看各种视频内容。">
+<link rel="canonical" href="https://the1234556789.github.io/project-pioneer/">
+<meta property="og:title" content="Project Pioneer - 视频首页">
+<meta property="og:description" content="Project Pioneer 是会泽工作室制作的视频首页，在这里可以浏览和观看各种视频内容。">
+<meta property="og:url" content="https://the1234556789.github.io/project-pioneer/">
+<meta property="og:type" content="website">
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: Arial, "Microsoft YaHei", sans-serif; background: #f9f9f9; padding-bottom: 80px; }
@@ -69,8 +75,7 @@ function safeStr(s){ const d=document.createElement('div'); d.textContent=s; ret
 
 function initDefaultVideo(){
   let videos = JSON.parse(localStorage.getItem(STORAGE_VIDEOS) || "[]");
-
-  if (!videos.find(v => v.page === "BV1ieWo6SE5m.html")) {
+if (!videos.find(v => v.page === "BV1ieWo6SE5m.html")) {
     videos.push({
       title: "我的世界-刷怪塔",
       desc: "由于我懒得等着刷怪所以直接放上刷怪蛋，想退出居然。。。。",
@@ -104,7 +109,7 @@ function initDefaultVideo(){
       desc: "开发mc启动器",
       page: "dQw4w9WgXcQ.html",
       type: "local",
-      url: "demo.mp4",
+url: "demo.mp4",
       category: "tech",
       up: "the1234556789",
       plays: "1000.9万次播放",
@@ -145,7 +150,7 @@ function renderFilters(){
   const cats = ['all', 'tech', 'music', 'game', 'life', 'other'];
   bar.innerHTML = '';
   cats.forEach(c => {
-    const btn = document.createElement('button');
+const btn = document.createElement('button');
     btn.className = 'filter-btn' + (state.category === c ? ' on' : '');
     btn.textContent = CATEGORY_LABELS[c] || c;
     btn.onclick = () => { state.category = c; renderFilters(); renderVideos(); };
@@ -165,7 +170,7 @@ function buildCard(v){
         : '<div style="width:100%;height:100%;background:#333;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;">本地视频</div>') +
     '</div>' +
     '<div class="vinfo">' +
-      '<div class="vtitle">' + safeStr(v.title) + '</div>' +
+'<div class="vtitle">' + safeStr(v.title) + '</div>' +
       '<div class="vauthor">' + safeStr(v.up || v.author || '未知') + '</div>' +
       '<div class="vstats">' + safeStr(v.plays || '') + ' ' + safeStr(v.date || '') + '</div>' +
     '</div>';
