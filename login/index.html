@@ -3,13 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>project-pioneer</title>
+<title>登录 - Project Pioneer</title>
+<meta name="description" content="登录 Project Pioneer，继续使用会泽工作室的视频首页。">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://the1234556789.github.io/project-pioneer/login/">
+<meta property="og:title" content="登录 - Project Pioneer">
+<meta property="og:description" content="登录 Project Pioneer，继续使用会泽工作室的视频首页。">
+<meta property="og:url" content="https://the1234556789.github.io/project-pioneer/login/">
+<meta property="og:type" content="website">
 <style>
   :root { --google-blue:#1a73e8; --google-blue-hover:#1557b0; --text-main:#202124; --text-sub:#5f6368; --border-color:#dadce0; --bg-color:#f6f9fc; }
   * { box-sizing:border-box; margin:0; padding:0; }
   body { font-family:'Roboto','Segoe UI',Arial,sans-serif; background:var(--bg-color); color:var(--text-main); display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; font-size:14px; }
-
-  .card { background:#fff; width:900px; max-width:95%; border-radius:28px; box-shadow:0 4px 20px rgba(0,0,0,0.05); display:flex; padding:48px 56px; min-height:480px; }
+.card { background:#fff; width:900px; max-width:95%; border-radius:28px; box-shadow:0 4px 20px rgba(0,0,0,0.05); display:flex; padding:48px 56px; min-height:480px; }
   .left-panel { flex:1; display:flex; flex-direction:column; justify-content:flex-start; padding-right:40px; }
   .brand { display:flex; align-items:center; gap:12px; margin-bottom:24px; }
   .brand-icon { width:40px; height:40px; border-radius:50%; object-fit:cover; }
@@ -22,7 +28,7 @@
 
   .input-wrapper { position:relative; margin-bottom:8px; }
   .input-wrapper input { width:100%; padding:22px 14px 10px; font-size:16px; border:1px solid var(--border-color); border-radius:4px; outline:none; transition:border 0.2s; font-family:inherit; }
-  .input-wrapper input:focus { border:2px solid var(--google-blue); padding:21px 13px 9px; }
+.input-wrapper input:focus { border:2px solid var(--google-blue); padding:21px 13px 9px; }
   .input-wrapper label { position:absolute; left:14px; top:16px; color:#80868b; font-size:16px; pointer-events:none; transition:0.2s; background:#fff; padding:0 4px; }
   .input-wrapper input:focus ~ label, .input-wrapper input:not(:placeholder-shown) ~ label { top:-8px; font-size:12px; color:var(--google-blue); }
 
@@ -34,7 +40,7 @@
 
   .actions { display:flex; justify-content:flex-end; align-items:center; gap:24px; margin-top:40px; }
   .btn-text { color:var(--google-blue); text-decoration:none; font-weight:500; font-size:14px; background:none; border:none; cursor:pointer; font-family:inherit; padding:0; }
-  .btn-text:hover { text-decoration:underline; }
+.btn-text:hover { text-decoration:underline; }
   .btn-next { background:var(--google-blue); color:#fff; border:none; padding:12px 28px; border-radius:20px; font-size:14px; font-weight:500; cursor:pointer; transition:background 0.2s,box-shadow 0.2s; }
   .btn-next:hover { background:var(--google-blue-hover); box-shadow:0 2px 6px rgba(26,115,232,0.3); }
   .btn-next:disabled { background:#ccc; cursor:not-allowed; box-shadow:none; }
@@ -47,8 +53,7 @@
   .error-msg.show { display:block; }
 
   .copyright { position:fixed; right:16px; bottom:16px; font-size:12px; color:var(--text-sub); background:rgba(255,255,255,0.9); padding:6px 12px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.08); z-index:200; }
-
-  /* 验证码弹窗 */
+/* 验证码弹窗 */
   .code-modal-mask { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); display:none; align-items:center; justify-content:center; z-index:9999; }
   .code-modal-mask.show { display:flex; }
   .code-modal { background:#fff; border-radius:16px; padding:32px; max-width:420px; width:90%; text-align:center; box-shadow:0 8px 32px rgba(0,0,0,0.2); animation:modalIn 0.25s ease-out; }
@@ -57,7 +62,7 @@
   .code-hint { font-size:13px; color:var(--text-sub); margin-bottom:4px; }
   .code-display { font-size:40px; font-weight:700; letter-spacing:12px; color:var(--google-blue); background:#e8f0fe; padding:18px 28px; border-radius:12px; margin:16px auto; cursor:pointer; transition:background 0.2s,transform 0.1s; user-select:all; display:inline-block; border:2px dashed transparent; }
   .code-display:hover { background:#d2e3fc; border-color:var(--google-blue); }
-  .code-display:active { transform:scale(0.97); }
+.code-display:active { transform:scale(0.97); }
   .click-hint { font-size:11px; color:#80868b; margin-bottom:12px; }
   .countdown { font-size:13px; color:#e8710a; margin-bottom:20px; font-weight:500; }
   .modal-actions { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:8px; }
@@ -67,7 +72,7 @@
   .btn-close-modal { background:var(--google-blue); color:#fff; border:none; padding:10px 28px; border-radius:18px; font-size:14px; cursor:pointer; font-family:inherit; transition:background 0.2s; }
   .btn-close-modal:hover { background:var(--google-blue-hover); }
   .copy-toast { font-size:12px; color:#1e8e3e; margin-top:8px; display:none; }
-  .copy-toast.show { display:block; animation:fadeIn 0.3s; }
+.copy-toast.show { display:block; animation:fadeIn 0.3s; }
   @keyframes fadeIn { from{opacity:0} to{opacity:1} }
 
   @media(max-width:768px){ .card{flex-direction:column;padding:32px 24px} .left-panel{padding-right:0;margin-bottom:32px} .right-panel{padding-left:0} .footer{flex-direction:column;gap:12px} }
@@ -92,7 +97,7 @@
         <label for="emailInput" data-i18n="lbl_email">电子邮件地址或电话号码</label>
       </div>
       <a class="forgot" href="#" onclick="showAlert(I18N.t('login','recover_off'));return false;" data-i18n="forgot_email">忘记电子邮件地址？</a>
-      <div class="privacy-hint">
+<div class="privacy-hint">
         不是您自己的计算机？请使用无痕浏览窗口进行登录。<br>
         <a href="https://the1234556789.github.io/project-pioneer/help/" target="_blank" rel="noopener">详细了解如何使用访客模式</a>
       </div>
@@ -111,7 +116,7 @@
         <label for="passwordInput" data-i18n="lbl_password">输入密码</label>
       </div>
       <a class="forgot" href="#" onclick="showAlert(I18N.t('login','recover_off'));return false;" data-i18n="forgot_pwd">忘记密码？</a>
-      <div class="actions">
+<div class="actions">
         <button class="btn-text" onclick="showStep('stepEmail')" data-i18n="back">返回</button>
         <button class="btn-next" onclick="doPasswordNext()" data-i18n="next">下一步</button>
       </div>
@@ -131,8 +136,7 @@
       </div>
       <div class="error-msg" id="signupEmailError"></div>
     </div>
-
-    <!-- Step 4: 注册-密码 -->
+<!-- Step 4: 注册-密码 -->
     <div class="step" id="stepSignupPassword">
       <div style="font-size:14px;color:var(--text-sub);margin-bottom:4px;" id="signupEmailDisplay"></div>
       <div class="subtitle" style="margin-bottom:24px;font-size:14px;" data-i18n="s2_title">第二步：设置你的密码</div>
@@ -149,7 +153,7 @@
         <button class="btn-next" onclick="doSignupPasswordNext()" data-i18n="next">下一步</button>
       </div>
       <div class="error-msg" id="signupPasswordError"></div>
-    </div>
+</div>
 
     <!-- Step 5: 注册-验证码 -->
     <div class="step" id="stepSignupCode">
@@ -169,7 +173,7 @@
     <!-- Step 6: 注册-扫码确认 -->
     <div class="step" id="stepSignupQr">
       <div class="subtitle" style="margin-bottom:24px;" data-i18n="s4_title">第四步：扫码完成注册确认</div>
-      <div style="font-size:14px;color:var(--text-sub);margin-bottom:16px;line-height:1.7;" data-i18n-html="true" data-i18n="qr_desc">
+<div style="font-size:14px;color:var(--text-sub);margin-bottom:16px;line-height:1.7;" data-i18n-html="true" data-i18n="qr_desc">
         请使用 <strong>project-pioneer 手机客户端</strong> 扫描二维码完成最终确认。
       </div>
       <div style="background:#e8f0fe;border-radius:12px;padding:20px;text-align:center;">
@@ -190,7 +194,7 @@
   <div class="footer-right">
     <a href="https://the1234556789.github.io/project-pioneer/help/" data-i18n="help">帮助</a>
     <a href="https://the1234556789.github.io/project-pioneer/legal/privacy.html" data-i18n="privacy_link">隐私</a>
-    <a href="https://the1234556789.github.io/project-pioneer/legal/privacy.html" data-i18n="terms">条款</a
+<a href="https://the1234556789.github.io/project-pioneer/legal/privacy.html" data-i18n="terms">条款</a>
     <a href="https://the1234556789.github.io/project-pioneer/legal/copyright.html" data-i18n="help12">版权声明</a>
     <a href="https://the1234556789.github.io/project-pioneer/legal/terms.html" data-i18n="help13">用户协议</a>
   </div>
@@ -209,7 +213,7 @@
     <div class="countdown" id="modalCountdown"></div>
     <div class="modal-actions">
       <button class="btn-copy" id="btnCopy" onclick="doCopyCode()"><span>📋</span> <span data-i18n="copy">复制验证码</span></button>
-      <button class="btn-close-modal" onclick="closeCodeModal()" data-i18n="close_modal">我知道了</button>
+<button class="btn-close-modal" onclick="closeCodeModal()" data-i18n="close_modal">我知道了</button>
     </div>
     <div class="copy-toast" id="copyToast" data-i18n="toast">✓ 已复制到剪贴板，快去粘贴吧！</div>
   </div>
@@ -226,7 +230,7 @@ var I18N = (function(){
       's1_title':'第一步：输入你的邮箱或电话号码','s2_title':'第二步：设置你的密码','s3_title':'第三步：输入邮箱收到的验证码','s4_title':'第四步：扫码完成注册确认',
       'send_code':'发送验证码','resend':'重新发送({n}s)','qr_desc':'请使用 <strong>project-pioneer 手机客户端</strong> 扫描二维码完成最终确认。','qr_demo_hint':'演示模式下，点击下方按钮模拟手机扫码确认','open_qr':'打开扫码确认页面 →',
       'modal_title':'验证码已发送','modal_hint':'以下是您的注册验证码（同时已模拟发送到邮箱）：','click_hint':'👆 点击上方验证码即可快速复制',
-      'copy':'复制验证码','close_modal':'我知道了','toast':'✓ 已复制到剪贴板，快去粘贴吧！','valid_for':'有效时间：{m}分{s}秒','expired':'验证码已过期','copied':'已复制',
+'copy':'复制验证码','close_modal':'我知道了','toast':'✓ 已复制到剪贴板，快去粘贴吧！','valid_for':'有效时间：{m}分{s}秒','expired':'验证码已过期','copied':'已复制',
       'recover_off':'此功能暂未开放','need_email':'请先输入邮箱','invalid_email':'请输入有效的邮箱或电话号码','pwd_short':'密码至少8位','pwd_mismatch':'两次密码不一致',
       'need_code':'请输入验证码','need_send':'请先发送验证码','code_expired':'验证码已过期，请重新发送','code_wrong':'验证码错误','wait_resend':'请等待 {n} 秒后重新发送',
       'help':'帮助','privacy_link':'隐私','terms':'条款','help12':'版权声明','help13':'用户协议'
@@ -236,13 +240,13 @@ var I18N = (function(){
       'forgot_email':'Forgot email?','forgot_pwd':'Forgot password?','create_account':'Create account','next':'Next','back':'Back','prev':'Previous',
       'err_email':'Enter a valid email or phone number','err_password':'Wrong password, try again',
       's1_title':'Step 1: Enter your email or phone','s2_title':'Step 2: Set your password','s3_title':'Step 3: Enter the verification code','s4_title':'Step 4: Scan QR to confirm',
-      'send_code':'Send code','resend':'Resend ({n}s)','qr_desc':'Use the <strong>project-pioneer mobile app</strong> to scan the QR code.','qr_demo_hint':'Demo mode: click below to simulate scanning','open_qr':'Open QR confirmation page →',
+'send_code':'Send code','resend':'Resend ({n}s)','qr_desc':'Use the <strong>project-pioneer mobile app</strong> to scan the QR code.','qr_demo_hint':'Demo mode: click below to simulate scanning','open_qr':'Open QR confirmation page →',
       'modal_title':'Verification Code Sent','modal_hint':'Your code (also simulated as sent to email):','click_hint':'👆 Click the code above to copy',
       'copy':'Copy code','close_modal':"I'm done",'toast':'✓ Copied to clipboard!','valid_for':'Valid for: {m}m {s}s','expired':'Code expired','copied':'Copied',
       'recover_off':'This feature is not available','need_email':'Please enter email first','invalid_email':'Enter a valid email or phone','pwd_short':'Password must be at least 8 characters','pwd_mismatch':'Passwords do not match',
       'need_code':'Enter verification code','need_send':'Send code first','code_expired':'Code expired, please resend','code_wrong':'Wrong code','wait_resend':'Wait {n}s to resend',
       'help':'Help','privacy_link':'Privacy','terms':'Terms','help12':'版权声明','help13':'用户协议'
-    },
+},
     'ru': {
       'title_login':'Вход','lbl_email':'Электронная почта или телефон','lbl_password':'Введите пароль','lbl_pwd':'Пароль (минимум 8 символов)','lbl_pwd2':'Подтвердите пароль','lbl_code':'Код подтверждения',
       'forgot_email':'Забыли email?','forgot_pwd':'Забыли пароль?','create_account':'Создать аккаунт','next':'Далее','back':'Назад','prev':'Назад',
@@ -250,7 +254,7 @@ var I18N = (function(){
       's1_title':'Шаг 1: Введите email или телефон','s2_title':'Шаг 2: Установите пароль','s3_title':'Шаг 3: Введите код из письма','s4_title':'Шаг 4: Отсканируйте QR для подтверждения',
       'send_code':'Отправить код','resend':'Повторить ({n}с)','qr_desc':'Используйте <strong>мобильное приложение project-pioneer</strong> для сканирования QR-кода.','qr_demo_hint':'Демо-режим: нажмите ниже для имитации сканирования','open_qr':'Открыть страницу подтверждения →',
       'modal_title':'Код отправлен','modal_hint':'Ваш код (также отправлен на email):','click_hint':'👆 Нажмите на код выше, чтобы скопировать',
-      'copy':'Копировать код','close_modal':'Готово','toast':'✓ Скопировано в буфер обмена!','valid_for':'Действителен: {m}м {s}с','expired':'Код истек','copied':'Скопировано',
+'copy':'Копировать код','close_modal':'Готово','toast':'✓ Скопировано в буфер обмена!','valid_for':'Действителен: {m}м {s}с','expired':'Код истек','copied':'Скопировано',
       'recover_off':'Эта функция недоступна','need_email':'Сначала введите email','invalid_email':'Введите корректный email или телефон','pwd_short':'Пароль должен быть не менее 8 символов','pwd_mismatch':'Пароли не совпадают',
       'need_code':'Введите код','need_send':'Сначала отправьте код','code_expired':'Код истек, отправьте снова','code_wrong':'Неверный код','wait_resend':'Подождите {n}с для повторной отправки',
       'help':'Справка','privacy_link':'Конфиденциальность','terms':'Условия','help12':'版权声明','help13':'用户协议'
@@ -266,7 +270,7 @@ var I18N = (function(){
   }
 
   function setLang(lang, page) {
-    current = lang;
+current = lang;
     localStorage.setItem('pp_lang', lang);
     apply(page);
   }
@@ -293,7 +297,7 @@ var I18N = (function(){
 
   var saved = localStorage.getItem('pp_lang');
   var browser = navigator.language || navigator.userLanguage || '';
-  if (saved && LANGS[saved]) current = saved;
+if (saved && LANGS[saved]) current = saved;
   else if (browser.startsWith('en')) current = 'en';
   else if (browser.startsWith('ru')) current = 'ru';
   else current = 'zh-CN';
@@ -316,7 +320,7 @@ var AUTH = (function(){
     localStorage.setItem('pp_users', JSON.stringify(users));
     // auth.js 读的键是 pp_user
     localStorage.setItem('pp_user', JSON.stringify({ email: email, username: username }));
-    return true;
+return true;
   }
 
   function login(email, pwd) {
@@ -345,7 +349,7 @@ var AUTH = (function(){
     var user = getCurrentUser();
     if (user) {
       abar.innerHTML = '<a class="abtn" href="https://the1234556789.github.io/project-pioneer/"><span class="user-chip">' + user.email.charAt(0).toUpperCase() + '</span><span class="user-name">' + user.email + '</span></a><button class="btn-logout" onclick="AUTH.logout();location.reload()">退出</button>';
-    } else {
+} else {
       abar.innerHTML = '<button class="btn-login-nav" onclick="location.href=\'index.html\'">登录</button><button class="btn-reg-nav" onclick="location.href=\'index.html?signup=1\'">注册</button>';
     }
   }
@@ -358,7 +362,7 @@ function showAlert(msg) {
   var mask = document.createElement('div');
   mask.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:99999;';
   mask.innerHTML = '<div style="background:#fff;border-radius:16px;padding:32px;max-width:400px;width:90%;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,0.2);"><div style="font-size:48px;margin-bottom:12px;">ℹ️</div><div style="font-size:15px;color:#202124;margin-bottom:24px;line-height:1.6;">' + msg + '</div><button onclick="this.closest(\'div\').parentElement.remove()" style="background:#1a73e8;color:#fff;border:none;padding:10px 28px;border-radius:18px;font-size:14px;cursor:pointer;">确定</button></div>';
-  document.body.appendChild(mask);
+document.body.appendChild(mask);
 }
 
 // ============ 业务逻辑 ============
@@ -387,7 +391,6 @@ function showCodeModal(code){
 }
 
 function closeCodeModal(){ document.getElementById('codeModalMask').classList.remove('show'); }
-
 function doCopyCode(){
   if(!verificationCode) return;
   if(navigator.clipboard){
@@ -415,7 +418,7 @@ function showCopySuccess(){
 function startModalCountdown(){
   var expireSec = 300;
   var cdEl = document.getElementById('modalCountdown');
-  cdEl.textContent = I18N.t('login','valid_for',{m:Math.floor(expireSec/60),s:expireSec%60});
+cdEl.textContent = I18N.t('login','valid_for',{m:Math.floor(expireSec/60),s:expireSec%60});
   clearInterval(modalCountdownTimer);
   modalCountdownTimer = setInterval(function(){
     expireSec--;
@@ -437,7 +440,7 @@ function sendCode(){
   countdown = 60;
   var btn = document.getElementById('sendCodeBtn');
   btn.disabled = true;
-  var btnTimer = setInterval(function(){
+var btnTimer = setInterval(function(){
     countdown--;
     if(countdown<=0){ clearInterval(btnTimer); btn.textContent = I18N.raw('login','send_code'); btn.disabled = false; }
     else btn.textContent = I18N.t('login','resend',{n:countdown});
@@ -461,7 +464,7 @@ function doEmailNext(){
   if(!email){ document.getElementById('emailError').classList.add('show'); return; }
   document.getElementById('emailError').classList.remove('show');
   currentEmail = email;
-  document.getElementById('emailDisplay').textContent = email;
+document.getElementById('emailDisplay').textContent = email;
   showStep('stepPassword');
 }
 
@@ -484,7 +487,7 @@ function doSignupEmailNext(){
   var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   var phoneRe = /^\d{6,}$/;
   if(!mail || (!emailRe.test(mail) && !phoneRe.test(mail))){ errEl.textContent = I18N.raw('login','invalid_email'); errEl.classList.add('show'); return; }
-  errEl.classList.remove('show');
+errEl.classList.remove('show');
   signupEmail = mail;
   document.getElementById('signupEmailDisplay').textContent = mail;
   showStep('stepSignupPassword');
@@ -506,7 +509,7 @@ function doSignupCodeNext(){
   var errEl = document.getElementById('signupCodeError');
   if(!code){ errEl.textContent = I18N.raw('login','need_code'); errEl.classList.add('show'); return; }
   if(!codeSent){ errEl.textContent = I18N.raw('login','need_send'); errEl.classList.add('show'); return; }
-  if(!verificationCode){ errEl.textContent = I18N.raw('login','code_expired'); errEl.classList.add('show'); return; }
+if(!verificationCode){ errEl.textContent = I18N.raw('login','code_expired'); errEl.classList.add('show'); return; }
   if(code !== verificationCode){ errEl.textContent = I18N.raw('login','code_wrong'); errEl.classList.add('show'); return; }
   errEl.classList.remove('show');
   showStep('stepSignupQr');
