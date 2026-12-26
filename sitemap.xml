@@ -3,13 +3,31 @@
   <url>
     <loc>https://the1234556789.github.io/project-pioneer/</loc>
     <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://the1234556789.github.io/project-pioneer/help/</loc>
     <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
-<loc>https://the1234556789.github.io/project-pioneer/login/?continue=https%3A%2F%2Fthe1234556789.github.io%2Fproject-pioneer%2Findex.html</loc>
+    <loc>https://the1234556789.github.io/project-pioneer/legal/privacy.html</loc>
     <lastmod>2026-12-26</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://the1234556789.github.io/project-pioneer/legal/terms.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://the1234556789.github.io/project-pioneer/legal/copyright.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
 </urlset>
