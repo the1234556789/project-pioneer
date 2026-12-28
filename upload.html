@@ -56,7 +56,7 @@ h1 { font-size: 22px; margin-bottom: 24px; }
 </div>
 
 <div class="container">
-  <h1>上传视频</h1>
+<h1>上传视频</h1>
   <div class="form-group">
     <label>视频标题 *</label>
     <input id="vtitle" placeholder="给视频起个名字">
@@ -85,7 +85,7 @@ h1 { font-size: 22px; margin-bottom: 24px; }
   <div class="form-group" id="ytGroup" style="display:none;">
     <label>YouTube 视频 ID</label>
     <input id="vytid" placeholder="例如：dQw4w9WgXcQ">
-  </div>
+</div>
   <div class="form-group">
     <label>分类</label>
     <select id="vcat">
@@ -179,7 +179,7 @@ function onTypeChange(){
   gid('bvidGroup').style.display = t === 'bilibili' ? '' : 'none';
   gid('ytGroup').style.display = t === 'youtube' ? '' : 'none';
   const hint = gid('typeHint');
-  if (t === 'local') hint.textContent = '选择本地视频文件，上传后可直接播放';
+if (t === 'local') hint.textContent = '选择本地视频文件，上传后可直接播放';
   else if (t === 'bilibili') hint.textContent = '填写B站视频BV号，将嵌入B站播放器';
   else hint.textContent = '填写YouTube视频ID，将嵌入YouTube播放器';
 }
@@ -188,7 +188,32 @@ function gid(id){ return document.getElementById(id); }
 
 const LOGIN_URL = 'https://the1234556789.github.io/project-pioneer/login/?continue=https%3A%2F%2Fthe1234556789.github.io%2Fproject-pioneer%2Findex.html';
 
-function doUpload(){
+/* ============ IndexedDB：存本地视频文件 ============ */
+function openVideoDB(){
+  return new Promise(function(res, rej){
+    var req = indexedDB.open('pp_db', 1);
+    req.onupgradeneeded = function(){ 
+      var db = req.result;
+      if (!db.objectStoreNames.contains('videos')) db.createObjectStore('videos');
+    };
+    req.onsuccess = function(){ res(req.result); };
+    req.onerror = function(){ rej(req.error); };
+  });
+}
+
+function saveVideoBlob(id, blob){
+  return openVideoDB().then(function(db){
+    return new Promise(function(res, rej){
+      var tx = db.transaction('videos', 'readwrite');
+      tx.objectStore('videos').put(blob, id);
+tx.oncomplete = function(){ res(true); };
+      tx.onerror = function(){ rej(tx.error); };
+      tx.onabort = function(){ rej(tx.error); };
+    });
+  });
+}
+
+async function doUpload(){
   if (!AUTH.getUser()){
     showConfirm('请先登录后再发布视频', () => { location.href = LOGIN_URL; });
     return;
@@ -210,9 +235,12 @@ function doUpload(){
     type: type,
     category: gid('vcat').value,
     up: AUTH.getUser().username,
+    author: AUTH.getUser().username,
     plays: '0次播放',
     date: new Date().toISOString().slice(0,10)
   };
+
+  let localFile = null;
 
   if (type === 'bilibili') {
     const bvid = gid('vbvid').value.trim();
@@ -225,13 +253,23 @@ function doUpload(){
   } else {
     const fileInput = gid('vfile');
     if (!fileInput.files.length){ showAlert('请选择视频文件'); return; }
-    video.videoSrc = URL.createObjectURL(fileInput.files[0]);
+    localFile = fileInput.files[0];
   }
 
   videos.push(video);
   localStorage.setItem(STORAGE_VIDEOS, JSON.stringify(videos));
 
-  showAlert('发布成功！', () => { location.href = `watch.html?page=${pageName}`; });
+  if (localFile) {
+    video.hasFile = true;
+    localStorage.setItem(STORAGE_VIDEOS, JSON.stringify(videos));
+    try {
+      await saveVideoBlob(pageName, localFile);
+    } catch (e) {
+      showAlert('视频文件保存失败，可能是文件太大或浏览器存储空间不足。条目已创建，但视频无法播放。');
+    }
+  }
+
+  showAlert('发布成功！', () => { location.href = 'watch.html?page=' + encodeURIComponent(pageName); });
 }
 
 function initPage(){
