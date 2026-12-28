@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://the1234556789.github.io/project-pioneer/sitemap.xml
