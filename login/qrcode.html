@@ -3,23 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>扫码完成注册 - project-pioneer</title>
 <style>
   :root { --google-blue:#1a73e8; --google-blue-hover:#1557b0; --text-main:#202124; --text-sub:#5f6368; --border-color:#dadce0; --bg-color:#f6f9fc; }
   * { box-sizing:border-box; margin:0; padding:0; }
   body { font-family:'Roboto','Segoe UI',Arial,sans-serif; background:var(--bg-color); color:var(--text-main); display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; font-size:14px; }
-
   .card { background:#fff; width:900px; max-width:95%; border-radius:28px; box-shadow:0 4px 20px rgba(0,0,0,0.05); display:flex; padding:48px 56px; min-height:480px; }
   .left-panel { flex:1; display:flex; flex-direction:column; justify-content:flex-start; padding-right:40px; }
   .brand { display:flex; align-items:center; gap:12px; margin-bottom:24px; }
   .brand-icon { width:40px; height:40px; border-radius:50%; object-fit:cover; }
   .title { font-size:36px; font-weight:400; margin-bottom:12px; }
   .subtitle { font-size:15px; color:var(--text-sub); margin-bottom:40px; line-height:1.6; }
-
   .right-panel { flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; padding-left:20px; }
   .step { display:none; width:100%; }
   .step.active { display:block; }
-
   .qr-box { width:260px; height:260px; border:1px solid var(--border-color); border-radius:16px; margin:0 auto 20px; padding:16px; background:#fff; display:flex; align-items:center; justify-content:center; }
   .qr-box canvas, .qr-box img { width:100%!important; height:100%!important; }
   .scan-title { font-size:18px; font-weight:500; margin-bottom:8px; text-align:center; }
@@ -30,21 +30,17 @@
   @keyframes spin { to{transform:rotate(360deg)} }
   .manual-link { display:block; margin:24px auto 0; text-align:center; color:var(--google-blue); text-decoration:none; font-size:14px; font-weight:500; }
   .manual-link:hover { text-decoration:underline; }
-
   .actions { display:flex; justify-content:flex-end; align-items:center; gap:24px; margin-top:40px; }
   .btn-text { color:var(--google-blue); text-decoration:none; font-weight:500; font-size:14px; background:none; border:none; cursor:pointer; font-family:inherit; padding:0; }
   .btn-text:hover { text-decoration:underline; }
   .btn-next { background:var(--google-blue); color:#fff; border:none; padding:12px 28px; border-radius:20px; font-size:14px; font-weight:500; cursor:pointer; transition:background 0.2s,box-shadow 0.2s; }
   .btn-next:hover { background:var(--google-blue-hover); box-shadow:0 2px 6px rgba(26,115,232,0.3); }
-
   .footer { width:900px; max-width:95%; display:flex; justify-content:space-between; margin-top:16px; padding:0 16px; color:var(--text-sub); font-size:12px; }
   .copyright { position:fixed; right:16px; bottom:16px; font-size:12px; color:var(--text-sub); background:rgba(255,255,255,0.9); padding:6px 12px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.08); z-index:200; }
-
   @media(max-width:768px){ .card{flex-direction:column;padding:32px 24px} .left-panel{padding-right:0;margin-bottom:32px} .right-panel{padding-left:0} }
 </style>
 </head>
 <body>
-
 <div class="card">
   <div class="left-panel">
     <div class="brand">
@@ -58,7 +54,6 @@
       ① 打开手机上的 project-pioneer App<br>② 点击右上角「扫一扫」<br>③ 对准二维码扫描<br>④ 在手机上点击「确认注册」
     </div>
   </div>
-
   <div class="right-panel">
     <!-- 等待扫码 -->
     <div class="step active" id="stepScan">
@@ -68,14 +63,12 @@
       <div class="scan-tip"><span id="qrExpireText" data-i18n="qr_expire">二维码有效时间：5:00</span></div>
       <a class="manual-link" id="manualLink" href="#" data-i18n="manual">手机无法扫码？点此在浏览器中直接确认 →</a>
     </div>
-
     <!-- 已确认 -->
     <div class="step" id="stepDone">
       <div style="font-size:64px;text-align:center;margin-bottom:16px;">✅</div>
       <div class="scan-title" data-i18n="done_title">注册已确认</div>
       <div class="scan-desc" data-i18n="done_desc">您已成功完成注册确认，正在为您跳转…</div>
     </div>
-
     <!-- 已过期 -->
     <div class="step" id="stepExpire">
       <div style="font-size:64px;text-align:center;margin-bottom:16px;">⏰</div>
@@ -87,7 +80,6 @@
     </div>
   </div>
 </div>
-
 <div class="footer">
   <div class="footer-left">
     <select id="langSelect" onchange="I18N.setLang(this.value,'qrcode')"></select>
@@ -100,9 +92,8 @@
     <a href="https://the1234556789.github.io/project-pioneer/legal/terms.html" style="color:var(--text-sub);text-decoration:none;margin-left:24px;" data-i18n="help13">用户协议</a>
   </div>
 </div>
-
 <div class="copyright">©2024-2026 会泽工作室 版权所有</div>
-
+<script src="auth.js?v=20261228"></script>
 <script>
 // ============ 内嵌 I18N ============
 var I18N = (function(){
@@ -132,26 +123,22 @@ var I18N = (function(){
       'help':'Справка','privacy_link':'Конфиденциальность','terms':'Условия','help12':'版权声明','help13':'用户协议'
     }
   };
-
   var current = 'zh-CN';
   var saved = localStorage.getItem('pp_lang');
   var browser = navigator.language || navigator.userLanguage || '';
   if (saved && LANGS[saved]) current = saved;
   else if (browser.startsWith('en')) current = 'en';
   else if (browser.startsWith('ru')) current = 'ru';
-
   function t(page, key, vars) {
     var val = (LANGS[current] && LANGS[current][key]) || LANGS['zh-CN'][key] || key;
     if (vars) { for (var k in vars) val = val.replace('{' + k + '}', vars[k]); }
     return val;
   }
-
   function setLang(lang, page) {
     current = lang;
     localStorage.setItem('pp_lang', lang);
     apply(page);
   }
-
   function apply(page) {
     var sel = document.getElementById('langSelect');
     if (sel) {
@@ -166,21 +153,18 @@ var I18N = (function(){
       else el.textContent = text;
     });
   }
-
   function raw(page, key) { return (LANGS[current] && LANGS[current][key]) || LANGS['zh-CN'][key] || key; }
-
   return { t: t, setLang: setLang, apply: apply, current: current, raw: raw };
 })();
-
-// ============ 解析参数 ============
+// ============ 【修复】标准URLSearchParams解析，去除双重decodeURIComponentBUG ============
 var params = {};
 (function(){
-  var qs = location.search.substring(1);
-  if(qs) qs.split('&').forEach(function(p){ var x=p.split('='); if(x.length===2) params[decodeURIComponent(x[0])]=decodeURIComponent(x[1]); });
+  const urlSearch = new URLSearchParams(location.search);
+  for(const [k, v] of urlSearch.entries()){
+    params[k] = v;
+  }
 })();
-
 if(!params.email){ location.href='index.html?signup=1'; }
-
 // ============ 生成二维码（canvas 纯前端） ============
 function drawQR(text){
   var box = document.getElementById('qrBox');
@@ -195,7 +179,6 @@ function drawQR(text){
   s.onerror = function(){ drawFallback(box,text); };
   document.head.appendChild(s);
 }
-
 function drawFallback(box,text){
   var c = document.createElement('canvas'); c.width=228; c.height=228;
   var ctx = c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,228,228);
@@ -207,11 +190,9 @@ function drawFallback(box,text){
   ctx.strokeRect(4,4,52,52); ctx.strokeRect(172,4,52,52); ctx.strokeRect(4,172,52,52);
   box.innerHTML=''; box.appendChild(c);
 }
-
 var token = Math.random().toString(36).slice(2) + Date.now().toString(36);
 var qrData = JSON.stringify({act:'confirm_signup',email:params.email,pwd:params.pwd,code:params.code,token:token,from:'project-pioneer'});
 drawQR(qrData);
-
 // ============ 倒计时 ============
 var expireSec = 300;
 function renderExpire(sec){
@@ -225,29 +206,28 @@ var cd = setInterval(function(){
   renderExpire(expireSec);
   if(expireSec<=0){ clearInterval(cd); showStep('stepExpire'); }
 },1000);
-
 function showStep(id){
   document.querySelectorAll('.step').forEach(function(s){ s.classList.remove('active'); });
   document.getElementById(id).classList.add('active');
 }
-
-// ============ 手动确认 ============
+// ============ 手动确认【修复：调用AUTH.register，不再直接操作localStorage】 ============
 document.getElementById('manualLink').addEventListener('click',function(e){
   e.preventDefault();
   clearInterval(cd);
-  // 落库（和 auth.js 对齐：对象格式 + pp_user 键）
-  var users = JSON.parse(localStorage.getItem('pp_users') || '{}');
-  if (!users[params.email]) {
-    var username = (params.email || '').split('@')[0];
-    users[params.email] = { password: params.pwd, username: username };
-    localStorage.setItem('pp_users', JSON.stringify(users));
+  const email = params.email;
+  const pwd = params.pwd;
+  // 使用统一auth.js注册逻辑，不再手写pp_users
+  const users = JSON.parse(localStorage.getItem(AUTH.USERS_KEY)||'{}');
+  if(!users[email]){
+    AUTH.register(email,pwd);
+  }else{
+    //账号已存在直接登录
+    AUTH.login(email,pwd);
   }
-  localStorage.setItem('pp_user', JSON.stringify({ email: params.email, username: (params.email || '').split('@')[0] }));
   showStep('stepDone');
   var next = params.next || params.continue || params.redirect || 'https://the1234556789.github.io/project-pioneer/';
   setTimeout(function(){ location.href = next; }, 1500);
 });
-
 // 初始化
 I18N.apply('qrcode');
 </script>
