@@ -61,7 +61,7 @@ body { font-family: Arial, "Microsoft YaHei", sans-serif; background: #f9f9f9; p
 
 <div class="topbar">
   <a class="logo" onclick="location.href='index.html'">Project<span>Pioneer</span></a>
-  <div class="spacer"></div>
+<div class="spacer"></div>
   <div class="user-area" id="abar"></div>
 </div>
 
@@ -94,7 +94,7 @@ let currentVideo = null;
 
 function loadVideo(){
   const videos = JSON.parse(localStorage.getItem(STORAGE_VIDEOS) || "[]");
-  currentVideo = videos.find(v => v.page === currentPage);
+currentVideo = videos.find(v => v.page === currentPage);
   
   if (!currentVideo) {
     gid('mainCol').innerHTML = '<div style="padding:40px;text-align:center;color:#666;">视频不存在或已被删除</div>';
@@ -108,11 +108,11 @@ function loadVideo(){
     playerHtml = `<iframe src="https://player.bilibili.com/player.html?bvid=${currentVideo.bvid}&page=1&autoplay=0&danmaku=0&as_wide=1&high_quality=0" scrolling="no" frameborder="0" allowfullscreen></iframe>`;
   } else if (currentVideo.type === 'youtube' && currentVideo.ytid) {
     playerHtml = `<iframe src="https://www.youtube.com/embed/${currentVideo.ytid}" frameborder="0" allowfullscreen></iframe>`;
-  } else if (currentVideo.type === 'local' && currentVideo.videoSrc) {
-    playerHtml = `<video src="${currentVideo.videoSrc}" controls autoplay></video>`;
+  } else if (currentVideo.type === 'local' && (currentVideo.hasFile || currentVideo.videoSrc)) {
+    playerHtml = `<video id="vplayer" controls playsinline></video>`;
   } else {
     playerHtml = `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#fff;flex-direction:column;gap:12px;"><div style="font-size:16px;">📹 本地视频</div><div style="font-size:13px;color:#aaa;">视频文件未上传，请联系UP主</div></div>`;
-  }
+}
 
   gid('mainCol').innerHTML = `
     <div class="player-wrap">${playerHtml}</div>
@@ -129,6 +129,54 @@ function loadVideo(){
   `;
 
   renderComments();
+  attachLocalVideo();
+}
+
+/* ============ IndexedDB：读取本地视频 ============ */
+function openVideoDB(){
+  return new Promise(function(res, rej){
+    var req = indexedDB.open('pp_db', 1);
+    req.onupgradeneeded = function(){
+      var db = req.result;
+      if (!db.objectStoreNames.contains('videos')) db.createObjectStore('videos');
+};
+    req.onsuccess = function(){ res(req.result); };
+    req.onerror = function(){ rej(req.error); };
+  });
+}
+
+function loadVideoBlob(id){
+  return openVideoDB().then(function(db){
+    return new Promise(function(res, rej){
+      var tx = db.transaction('videos', 'readonly');
+      var r = tx.objectStore('videos').get(id);
+      r.onsuccess = function(){ res(r.result || null); };
+      r.onerror = function(){ rej(r.error); };
+    });
+  });
+}
+
+function attachLocalVideo(){
+  var el = document.getElementById('vplayer');
+  if (!el || !currentVideo) return;
+
+  if (currentVideo.videoSrc && currentVideo.videoSrc.indexOf('blob:') === 0) {
+    el.src = currentVideo.videoSrc;
+    return;
+  }
+
+  loadVideoBlob(currentVideo.page).then(function(blob){
+    if (!blob) { showNoFile(el); return; }
+    el.src = URL.createObjectURL(blob);
+    el.onerror = function(){ showNoFile(el); };
+  }).catch(function(){
+    showNoFile(el);
+  });
+}
+
+function showNoFile(el){
+  var box = el.parentElement;
+  box.innerHTML = '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#fff;flex-direction:column;gap:12px;text-align:center;padding:20px;"><div style="font-size:16px;">📹 视频文件缺失</div><div style="font-size:13px;color:#aaa;">这个视频只保存了信息，没有保存文件。请重新上传一次。</div></div>';
 }
 
 function renderComments(){
@@ -152,7 +200,7 @@ function renderComments(){
     const item = document.createElement('div');
     item.className = 'comment-item';
     item.innerHTML = `<div class="comment-avatar">${c.author.charAt(0).toUpperCase()}</div><div class="comment-body"><div class="comment-author">${safeStr(c.author)}</div><div class="comment-text">${safeStr(c.text)}</div><div class="comment-time">${c.time}</div></div>`;
-    list.appendChild(item);
+list.appendChild(item);
   });
 }
 
