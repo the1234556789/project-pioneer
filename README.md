@@ -230,5 +230,5 @@ A: 目前仅提供 Windows 版本，其他平台正在开发中。
 
 
 
-©2026 project-pioneer 版权所有
+©2027 project-pioneer 版权所有
 <p align="center"> Made with ❤️ by <a href="https://gitee.com/huizegzs">会泽工作室</a> </p>
